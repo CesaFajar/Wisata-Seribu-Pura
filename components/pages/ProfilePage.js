@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import {
@@ -12,15 +13,20 @@ import {
   LogOut,
   ShieldCheck,
   LoaderCircle,
+  Heart,
+  CalendarDays,
+  Star,
 } from "lucide-react";
 
 import { updateProfile, signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { useAuth } from "@/components/providers/AuthProvider";
+import { useUserData } from "@/components/providers/UserDataProvider";
 
 export default function ProfilePage() {
   const router = useRouter();
   const { user, loading } = useAuth();
+  const { favorites, plan, reviews } = useUserData();
 
   const [editMode, setEditMode] = useState(false);
   const [name, setName] = useState("");
@@ -167,6 +173,24 @@ const handleLogout = async () => {
                     </div>
                   </div>
 
+                </div>
+
+                <div className="mt-8 grid grid-cols-3 gap-3">
+                  {[
+                    ["Favorit", favorites.length, Heart, "/favorit"],
+                    ["Rencana", plan.length, CalendarDays, "/rencana"],
+                    ["Ulasan", Object.keys(reviews).length, Star, "/destinasi"],
+                  ].map(([label, count, Icon, href]) => (
+                    <Link
+                      key={label}
+                      href={href}
+                      className="rounded-2xl bg-[#f1f4ec] p-4 text-center transition hover:bg-[#e6ecdc]"
+                    >
+                      <Icon className="mx-auto text-forest" size={20} />
+                      <p className="mt-2 text-2xl font-extrabold text-ink">{count}</p>
+                      <p className="text-xs text-stone-500">{label}</p>
+                    </Link>
+                  ))}
                 </div>
 
                 <button

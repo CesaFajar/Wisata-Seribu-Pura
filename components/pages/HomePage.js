@@ -1,22 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, MapPin, Star, Compass, Flower2 } from "lucide-react";
+import { ArrowRight, Compass } from "lucide-react";
 import { destinations } from "@/data/destinations";
 import { siteImages } from "@/data/site-images";
-
-function DestinationCard({ item }) {
-  return (
-    <Link href={`/destinasi/${item.slug}`} className="group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
-      <div className="image-cover relative h-48" style={{backgroundImage: `url(${item.image})`}}>
-        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-forest">{item.category}</span>
-        <span className="absolute right-3 top-3 rounded-full bg-white/90 p-2 text-forest"><Star size={14} fill="currentColor"/></span>
-      </div>
-      <div className="p-4">
-        <h3 className="font-bold group-hover:text-forest">{item.name}</h3>
-        <p className="mt-2 flex items-center gap-1 text-sm text-stone-500"><MapPin size={14}/>{item.location}</p>
-      </div>
-    </Link>
-  );
-}
+import DestinationCard from "@/components/ui/DestinationCard";
 
 export default function HomePage() {
   return (

@@ -10,20 +10,24 @@ import {
   Trees,
   UserCircle,
   LogOut,
+  Heart,
 } from "lucide-react";
 
 import { signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { useAuth } from "@/components/providers/AuthProvider";
+import { useUserData } from "@/components/providers/UserDataProvider";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { user, loading } = useAuth();
+  const { favorites } = useUserData();
 
   const links = [
     ["Beranda", "/"],
     ["Destinasi", "/destinasi"],
     ["Budaya", "/budaya"],
+    ["Rencana", "/rencana"],
     ["Tentang Kami", "/#tentang"],
   ];
 
@@ -73,6 +77,19 @@ export default function Navbar() {
             className="rounded-full p-2 text-stone-600 hover:bg-stone-100"
           >
             <Search size={18} />
+          </Link>
+
+          <Link
+            href="/favorit"
+            aria-label={`Favorit (${favorites.length})`}
+            className="relative rounded-full p-2 text-stone-600 hover:bg-stone-100"
+          >
+            <Heart size={18} />
+            {favorites.length > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">
+                {favorites.length}
+              </span>
+            )}
           </Link>
 
           {!loading && (
@@ -127,6 +144,18 @@ export default function Navbar() {
               {label}
             </Link>
           ))}
+          <Link
+            onClick={() => setOpen(false)}
+            href="/favorit"
+            className="flex items-center justify-between rounded-lg px-3 py-3 text-sm hover:bg-stone-100"
+          >
+            Favorit
+            {favorites.length > 0 && (
+              <span className="rounded-full bg-rose-500 px-2 py-0.5 text-xs font-bold text-white">
+                {favorites.length}
+              </span>
+            )}
+          </Link>
 
           {!loading && (
             user ? (

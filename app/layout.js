@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { AuthProvider } from "@/components/providers/AuthProvider";
+import { UserDataProvider } from "@/components/providers/UserDataProvider";
 
 export const metadata = {
   title: "Wisata Seribu Pura | Jelajahi Bali",
@@ -15,9 +16,11 @@ export default function RootLayout({ children }) {
     <html lang="id">
       <body>
         <AuthProvider>
-          <Navbar />
-          {children}
-          <Footer />
+          <UserDataProvider>
+            <Navbar />
+            {children}
+            <Footer />
+          </UserDataProvider>
         </AuthProvider>
       </body>
     </html>
