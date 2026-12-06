@@ -3,16 +3,28 @@
 import Link from "next/link";
 import { CalendarPlus, CalendarCheck } from "lucide-react";
 import { useUserData } from "@/components/providers/UserDataProvider";
+import { useToast } from "@/components/providers/ToastProvider";
 
-export default function PlanButton({ slug, className = "" }) {
+export default function PlanButton({ slug, name, className = "" }) {
   const { inPlan, addToPlan, removeFromPlan } = useUserData();
+  const { toast } = useToast();
   const added = inPlan(slug);
+
+  const handleClick = () => {
+    if (added) {
+      removeFromPlan(slug);
+      toast(`${name || "Destinasi"} dihapus dari rencana`);
+    } else {
+      addToPlan(slug);
+      toast(`${name || "Destinasi"} masuk ke rencana`, { href: "/rencana", actionLabel: "Atur" });
+    }
+  };
 
   return (
     <div className={className}>
       <button
         type="button"
-        onClick={() => (added ? removeFromPlan(slug) : addToPlan(slug))}
+        onClick={handleClick}
         aria-pressed={added}
         className={`flex w-full items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold transition ${
           added

@@ -1,18 +1,35 @@
 "use client";
-import { useMemo, useState } from "react";
-import { Search, SlidersHorizontal, Heart } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Search, SlidersHorizontal, Heart, X } from "lucide-react";
 import { destinations } from "@/data/destinations";
 import DestinationCard from "@/components/ui/DestinationCard";
+import Reveal from "@/components/ui/Reveal";
 import { useUserData } from "@/components/providers/UserDataProvider";
 
 const categories = ["Semua", "Pantai", "Pura", "Alam", "Budaya"];
 
 export default function DestinationsPage() {
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("Semua");
-  const [sort, setSort] = useState("populer");
+  const params = useSearchParams();
+  const initialCategory = params.get("kategori");
+  const [query, setQuery] = useState(params.get("q") || "");
+  const [category, setCategory] = useState(categories.includes(initialCategory) ? initialCategory : "Semua");
+  const [sort, setSort] = useState("rating");
   const [onlyFav, setOnlyFav] = useState(false);
   const { favorites } = useUserData();
+
+  // Simpan filter di URL agar bisa dibagikan dan tetap ada saat tombol kembali ditekan.
+  useEffect(() => {
+    const sp = new URLSearchParams();
+    if (query.trim()) sp.set("q", query.trim());
+    if (category !== "Semua") sp.set("kategori", category);
+    const qs = sp.toString();
+    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+  }, [query, category]);
+
+  const hasFilter = query.trim() !== "" || category !== "Semua" || onlyFav;
+  const resetFilters = () => { setQuery(""); setCategory("Semua"); setOnlyFav(false); };
+
   const filtered = useMemo(() => {
     const q = query.toLowerCase();
     const list = destinations.filter(item =>
@@ -46,16 +63,15 @@ export default function DestinationsPage() {
           <button onClick={()=>setOnlyFav(v=>!v)} aria-pressed={onlyFav} className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition ${onlyFav?"bg-rose-50 text-rose-600 ring-1 ring-rose-200":"bg-white text-stone-600 ring-1 ring-stone-200 hover:bg-stone-100"}`}><Heart size={15} fill={onlyFav?"currentColor":"none"}/>Favorit saja</button>
           <label className="flex items-center gap-2 text-sm text-stone-500">Urutkan
             <select value={sort} onChange={e=>setSort(e.target.value)} className="rounded-full border border-stone-200 bg-white px-4 py-2 text-sm text-stone-700 outline-none focus:border-forest">
-              <option value="populer">Populer</option>
               <option value="rating">Rating tertinggi</option>
               <option value="nama">Nama (A-Z)</option>
             </select>
           </label>
         </div>
-        <p className="mb-5 mt-8 text-sm text-stone-500">Menampilkan {filtered.length} destinasi</p>
+        <div className="mb-5 mt-8 flex items-center justify-between gap-3"><p className="text-sm text-stone-500" aria-live="polite">Menampilkan {filtered.length} destinasi</p>{hasFilter && <button onClick={resetFilters} className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-forest hover:bg-stone-100"><X size={15}/>Hapus filter</button>}</div>
         {filtered.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map(item=><DestinationCard key={item.slug} item={item} imageHeight="h-56" showDescription/>)}
-        </div> : <div className="rounded-2xl bg-stone-100 p-12 text-center text-stone-500">{onlyFav ? "Belum ada favorit yang cocok dengan filter ini." : "Destinasi tidak ditemukan. Coba kata kunci atau kategori lain."}</div>}
+          {filtered.map((item,i)=><Reveal key={item.slug} delay={(i%3)*80}><DestinationCard item={item} imageHeight="h-56" showDescription/></Reveal>)}
+        </div> : <div className="rounded-2xl bg-stone-100 p-12 text-center"><Search className="mx-auto text-stone-400" size={32}/><p className="mt-4 font-semibold">{onlyFav ? "Belum ada favorit yang cocok dengan filter ini." : "Destinasi tidak ditemukan."}</p><p className="mt-1 text-sm text-stone-500">Coba kata kunci atau kategori lain.</p><button onClick={resetFilters} className="mt-5 rounded-full bg-forest px-6 py-2.5 text-sm font-semibold text-white hover:bg-lime-900">Hapus semua filter</button></div>}
       </section>
     </main>
   );

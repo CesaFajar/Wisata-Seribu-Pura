@@ -1,8 +1,9 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Menu,
   X,
@@ -20,6 +21,8 @@ import { useUserData } from "@/components/providers/UserDataProvider";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
   const { user, loading } = useAuth();
   const { favorites } = useUserData();
 
@@ -30,6 +33,16 @@ export default function Navbar() {
     ["Rencana", "/rencana"],
     ["Tentang Kami", "/#tentang"],
   ];
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const isActive = (url) =>
+    !url.includes("#") && (url === "/" ? pathname === "/" : pathname.startsWith(url));
 
   const handleLogout = async () => {
     try {
@@ -42,7 +55,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-stone-200/80 bg-[#fbfaf7]/95 backdrop-blur">
+    <header className={`sticky top-0 z-50 border-b bg-[#fbfaf7]/95 backdrop-blur transition-shadow duration-300 ${scrolled ? "border-stone-200 shadow-soft" : "border-stone-200/80"}`}>
       <div className="container-page flex h-[76px] items-center justify-between">
 
         {/* LOGO */}
@@ -62,7 +75,12 @@ export default function Navbar() {
             <Link
               key={label}
               href={url}
-              className="text-sm font-medium text-stone-600 transition hover:text-forest"
+              aria-current={isActive(url) ? "page" : undefined}
+              className={`relative py-2 text-sm font-medium transition hover:text-forest after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-forest after:transition-transform after:duration-300 ${
+                isActive(url)
+                  ? "text-forest after:scale-x-100"
+                  : "text-stone-600 after:scale-x-0 hover:after:scale-x-100"
+              }`}
             >
               {label}
             </Link>
@@ -125,7 +143,8 @@ export default function Navbar() {
         <button
           className="rounded-lg p-2 md:hidden"
           onClick={() => setOpen(!open)}
-          aria-label="Buka menu"
+          aria-label={open ? "Tutup menu" : "Buka menu"}
+          aria-expanded={open}
         >
           {open ? <X /> : <Menu />}
         </button>
@@ -133,13 +152,14 @@ export default function Navbar() {
 
       {/* NAVIGASI MOBILE */}
       {open && (
-        <nav className="container-page grid gap-1 pb-5 md:hidden">
+        <nav className="container-page grid animate-fade-in gap-1 pb-5 md:hidden">
           {links.map(([label, url]) => (
             <Link
               onClick={() => setOpen(false)}
               key={label}
               href={url}
-              className="rounded-lg px-3 py-3 text-sm hover:bg-stone-100"
+              aria-current={isActive(url) ? "page" : undefined}
+              className={`rounded-lg px-3 py-3 text-sm hover:bg-stone-100 ${isActive(url) ? "bg-[#e8eddf] font-semibold text-forest" : ""}`}
             >
               {label}
             </Link>

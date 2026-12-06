@@ -2,6 +2,7 @@
 
 import { Heart } from "lucide-react";
 import { useUserData } from "@/components/providers/UserDataProvider";
+import { useToast } from "@/components/providers/ToastProvider";
 
 export default function FavoriteButton({
   slug,
@@ -10,13 +11,24 @@ export default function FavoriteButton({
   className = "",
 }) {
   const { isFavorite, toggleFavorite } = useUserData();
+  const { toast } = useToast();
   const active = isFavorite(slug);
+
+  const handleToggle = () => {
+    toggleFavorite(slug);
+    toast(
+      active
+        ? `${name || "Destinasi"} dihapus dari favorit`
+        : `${name || "Destinasi"} disimpan ke favorit`,
+      active ? undefined : { href: "/favorit", actionLabel: "Lihat" }
+    );
+  };
 
   if (variant === "full") {
     return (
       <button
         type="button"
-        onClick={() => toggleFavorite(slug)}
+        onClick={handleToggle}
         aria-pressed={active}
         className={`flex items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold transition ${
           active
@@ -24,7 +36,7 @@ export default function FavoriteButton({
             : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
         } ${className}`}
       >
-        <Heart size={17} fill={active ? "currentColor" : "none"} />
+        <Heart key={String(active)} size={17} fill={active ? "currentColor" : "none"} className={active ? "animate-pop" : ""} />
         {active ? "Tersimpan di Favorit" : "Simpan ke Favorit"}
       </button>
     );
@@ -33,7 +45,7 @@ export default function FavoriteButton({
   return (
     <button
       type="button"
-      onClick={() => toggleFavorite(slug)}
+      onClick={handleToggle}
       aria-pressed={active}
       aria-label={
         active
@@ -44,7 +56,7 @@ export default function FavoriteButton({
         active ? "text-rose-500" : "text-stone-500 hover:text-rose-500"
       } ${className}`}
     >
-      <Heart size={17} fill={active ? "currentColor" : "none"} />
+      <Heart key={String(active)} size={17} fill={active ? "currentColor" : "none"} className={active ? "animate-pop" : ""} />
     </button>
   );
 }

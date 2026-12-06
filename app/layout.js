@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { AuthProvider } from "@/components/providers/AuthProvider";
+import { ToastProvider } from "@/components/providers/ToastProvider";
 import { UserDataProvider } from "@/components/providers/UserDataProvider";
 
 export const metadata = {
@@ -16,11 +17,13 @@ export default function RootLayout({ children }) {
     <html lang="id">
       <body>
         <AuthProvider>
-          <UserDataProvider>
-            <Navbar />
-            {children}
-            <Footer />
-          </UserDataProvider>
+          <ToastProvider>
+            <UserDataProvider>
+              <Navbar />
+              {children}
+              <Footer />
+            </UserDataProvider>
+          </ToastProvider>
         </AuthProvider>
       </body>
     </html>
