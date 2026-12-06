@@ -16,7 +16,7 @@ export const destinations = [
     category: 'Pantai',
     rating: '4.8',
     description: 'Pantai Kelingking terkenal dengan garis tebing yang unik dan pemandangan laut biru. Area ini menjadi salah satu spot foto yang banyak dikunjungi wisatawan.',
-    image: 'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1541666282672-5f4aad922c63?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
     map: 'https://maps.google.com/?q=Kelingking+Beach',
   },
   {
@@ -26,7 +26,7 @@ export const destinations = [
     category: 'Alam',
     rating: '4.7',
     description: 'Hamparan sawah bertingkat di Tegalalang memperlihatkan lanskap hijau yang khas. Pengunjung dapat menikmati suasana pedesaan dan pemandangan alam.',
-    image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1557093793-e196ae071479?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
     map: 'https://maps.google.com/?q=Tegallalang+Rice+Terrace',
   },
   {
@@ -36,7 +36,7 @@ export const destinations = [
     category: 'Pura',
     rating: '4.8',
     description: 'Pura Besakih dikenal sebagai kompleks pura terbesar di Bali dan memiliki peran penting dalam kehidupan keagamaan masyarakat Hindu Bali.',
-    image: 'https://images.unsplash.com/photo-1570789210967-2cac24afeb00?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1593938637471-cb705e42d533?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
     map: 'https://maps.google.com/?q=Pura+Besakih',
   },
   {
@@ -56,7 +56,7 @@ export const destinations = [
     category: 'Alam',
     rating: '4.7',
     description: 'Danau Batur berada di kawasan pegunungan Kintamani dan menawarkan pemandangan danau yang luas dengan latar Gunung Batur.',
-    image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://img.cnt.traveloka.com/tvlk/blog/2021/08/Destinasi-Wisata-di-Kintamani-Pura-Ulun-Danu-Batur-Shutterstock.jpg?tr=q-70,c-at_max,w-1000,h-600',
     map: 'https://maps.google.com/?q=Danau+Batur',
   },
   {
@@ -66,7 +66,7 @@ export const destinations = [
     category: 'Alam',
     rating: '4.6',
     description: 'Air Terjun Tegenungan menawarkan suasana alam yang asri dan aliran air yang cukup deras. Tempat ini menjadi pilihan untuk menikmati wisata alam.',
-    image: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://lovebali.baliprov.go.id/storage/touriest_destinations/img-165776597262cf8054450f2.jpg',
     map: 'https://maps.google.com/?q=Tegenungan+Waterfall',
   },
   {
@@ -76,7 +76,7 @@ export const destinations = [
     category: 'Budaya',
     rating: '4.7',
     description: 'Desa Penglipuran dikenal dengan tata ruang tradisional dan lingkungan yang terjaga. Pengunjung dapat melihat suasana desa serta arsitektur khas Bali.',
-    image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1671080749889-19f8a69deb2b?q=80&w=1176&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
     map: 'https://maps.google.com/?q=Desa+Penglipuran',
   }
 ];
